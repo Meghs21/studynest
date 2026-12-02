@@ -1,0 +1,33 @@
+:root {
+  --bg: #14121c; --surface: #221f2f; --surface-2: #2b2740; --line: #37324f;
+  --text: #f1eef8; --text-2: #b9b3cc; --muted: #8a839f; --accent: #ff8a65; --accent-ink: #1b1220;
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+body > div { height: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mini { position: relative; height: 100%; padding: 10px 14px 14px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  background: radial-gradient(200px 120px at 30% 50%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 75%), var(--bg); }
+.mini.mode-short { --accent: #4fd1c5; }
+.mini.mode-long { --accent: #7aa2ff; }
+
+.m-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.m-info { display: flex; flex-direction: column; min-width: 0; }
+.m-mode { font-size: 0.72rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.m-clock { font-size: 2.3rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+.mini:not(.run) .m-clock { color: var(--text-2); }
+.m-btns { display: flex; gap: 4px; flex: none; }
+.m-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 0.95rem; display: grid; place-items: center; }
+.m-btn:hover { border-color: var(--accent); }
+.m-btn.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.m-task { font-size: 0.78rem; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-float { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px; font-size: 0.8rem; color: var(--text-2); }
+.m-float:hover { border-color: var(--accent); color: var(--text); }
+.m-note { margin: 0; font-size: 0.78rem; color: var(--muted); text-align: center; }
+.m-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--surface-2); }
+.m-bar span { display: block; height: 100%; background: var(--accent); transition: width 0.3s linear; }
+.m-err { position: fixed; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 6px 8px; border-radius: 8px; background: #3a1f2a; color: #ffb4b4; font-size: 0.74rem; text-align: center; }
